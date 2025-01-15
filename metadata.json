@@ -1,0 +1,8 @@
+{
+  "name": "ResumeFlow",
+  "description": "A sleek, modern web application that provides AI-powered feedback and analysis on your resume to help you land your dream job.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
