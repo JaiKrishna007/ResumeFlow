@@ -1,10 +1,10 @@
 
 import React from 'react';
-import ProgressRing from './ProgressRing';
-import DocumentTextIcon from './icons/DocumentTextIcon';
-import LightbulbIcon from './icons/LightbulbIcon';
-import XIcon from './icons/XIcon';
-import TargetIcon from './icons/TargetIcon';
+import ProgressRing from '../components/resume/ProgressRing';
+import DocumentTextIcon from '../components/icons/DocumentTextIcon';
+import LightbulbIcon from '../components/icons/LightbulbIcon';
+import XIcon from '../components/icons/XIcon';
+import TargetIcon from '../components/icons/TargetIcon';
 import { AnalysisReport } from './AnalysisReportPage';
 
 interface DashboardProps {
@@ -26,7 +26,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate, analysisHistory, onVi
                 Upload your resume to get instant, AI-powered feedback and see your report here.
             </p>
             <button
-                onClick={() => onNavigate('upload')}
+                onClick={() => onNavigate('/ResumeAnalyze')}
                 className="mt-8 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-6 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md">
                 Analyze My Resume
             </button>
@@ -51,7 +51,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onNavigate, analysisHistory, onVi
                         </p>
                     </div>
                     <button
-                        onClick={() => onNavigate('upload')}
+                        onClick={() => onNavigate('/ResumeAnalyze')}
                         className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-6 rounded-full text-md hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-xl whitespace-nowrap"
                     >
                         Analyze a New Resume

@@ -1,8 +1,8 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import MagnifyingGlassIcon from './icons/MagnifyingGlassIcon';
-import ShieldLockIcon from './icons/ShieldLockIcon';
-import SparklesIcon from './icons/SparklesIcon';
+import MagnifyingGlassIcon from '../components/icons/MagnifyingGlassIcon';
+import ShieldLockIcon from '../components/icons/ShieldLockIcon';
+import SparklesIcon from '../components/icons/SparklesIcon';
 
 interface AboutUsPageProps {
   onNavigate: (page: string) => void;
@@ -115,7 +115,7 @@ const AboutUsPage: React.FC<AboutUsPageProps> = ({ onNavigate }) => {
           <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100">Ready to see how the future of resume analysis can accelerate your career?</h2>
           <div className="mt-8">
             <button 
-              onClick={() => onNavigate('upload')}
+              onClick={() => onNavigate('/ResumeAnalyze')}
               className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-8 sm:py-4 sm:px-10 rounded-full text-lg sm:text-xl hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-xl">
               Analyze Your Resume Now
             </button>

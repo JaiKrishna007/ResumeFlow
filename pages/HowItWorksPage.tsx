@@ -1,8 +1,8 @@
 
 import React, { useRef, useEffect, useState } from 'react';
-import UploadIcon from './icons/UploadIcon';
-import RobotIcon from './icons/RobotIcon';
-import ChartIcon from './icons/ChartIcon';
+import UploadIcon from '../components/icons/UploadIcon';
+import RobotIcon from '../components/icons/RobotIcon';
+import ChartIcon from '../components/icons/ChartIcon';
 
 interface HowItWorksPageProps {
   onNavigate: (page: string) => void;
@@ -155,7 +155,7 @@ const HowItWorksPage: React.FC<HowItWorksPageProps> = ({ onNavigate }) => {
           <h2 className="text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-zinc-100">Ready to See Your Score?</h2>
           <div className="mt-8">
             <button 
-              onClick={() => onNavigate('upload')}
+              onClick={() => onNavigate('/ResumeAnalyze')}
               className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-8 sm:py-4 sm:px-10 rounded-full text-lg sm:text-xl hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-xl">
               Analyze My Resume Now
             </button>

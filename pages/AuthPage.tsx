@@ -1,9 +1,9 @@
 
 import React, { useState, useEffect } from 'react';
-import GoogleIcon from './icons/GoogleIcon';
-import EyeIcon from './icons/EyeIcon';
-import EyeOffIcon from './icons/EyeOffIcon';
-import PasswordStrengthIndicator from './PasswordStrengthIndicator';
+import GoogleIcon from '../components/icons/GoogleIcon';
+import EyeIcon from '../components/icons/EyeIcon';
+import EyeOffIcon from '../components/icons/EyeOffIcon';
+import PasswordStrengthIndicator from '../components/shared/PasswordStrengthIndicator';
 
 interface AuthPageProps {
   onLoginSuccess: () => void;

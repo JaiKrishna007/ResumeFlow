@@ -1,11 +1,11 @@
 import React, { useRef, useEffect, useState } from 'react';
-import Hero from './Hero';
-import ClockIcon from './icons/ClockIcon';
-import ShieldCheckIcon from './icons/ShieldCheckIcon';
-import TrendingUpIcon from './icons/TrendingUpIcon';
-import UploadIcon from './icons/UploadIcon';
-import RobotIcon from './icons/RobotIcon';
-import ChartIcon from './icons/ChartIcon';
+import Hero from '../components/shared/Hero';
+import ClockIcon from '../components/icons/ClockIcon';
+import ShieldCheckIcon from '../components/icons/ShieldCheckIcon';
+import TrendingUpIcon from '../components/icons/TrendingUpIcon';
+import UploadIcon from '../components/icons/UploadIcon';
+import RobotIcon from '../components/icons/RobotIcon';
+import ChartIcon from '../components/icons/ChartIcon';
 
 interface LandingPageProps {
   onNavigate: (page: string) => void;
@@ -180,6 +180,24 @@ const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, onViewSampleRepor
                     </div>
                 </div>
             </div>
+        </section>
+
+        {/* Final CTA Section */}
+        <section className="py-24 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/30 dark:to-pink-950/30">
+          <div className="container mx-auto px-4 sm:px-6 text-center">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-900 dark:text-zinc-50 mb-6">
+              Ready to Transform Your Resume?
+            </h2>
+            <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400 mb-10 max-w-2xl mx-auto">
+              Join thousands of job seekers who've improved their resumes and landed their dream jobs with AI-powered insights.
+            </p>
+            <button 
+              onClick={() => onNavigate('/ResumeAnalyze')}
+              className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-4 px-10 rounded-full text-lg sm:text-xl hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl"
+            >
+              Get Started Now - It's Free
+            </button>
+          </div>
         </section>
 
       </main>

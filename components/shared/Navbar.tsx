@@ -1,13 +1,13 @@
 
 import React, { useState, useEffect, useRef } from 'react';
-import UserIcon from './icons/UserIcon';
-import ChevronDownIcon from './icons/ChevronDownIcon';
+import UserIcon from '../icons/UserIcon';
+import ChevronDownIcon from '../icons/ChevronDownIcon';
 import ThemeToggle from './ThemeToggle';
-import LogoutIcon from './icons/LogoutIcon';
-import SettingsIcon from './icons/SettingsIcon';
-import SupportIcon from './icons/SupportIcon';
-import MenuIcon from './icons/MenuIcon';
-import XCloseIcon from './icons/XCloseIcon';
+import LogoutIcon from '../icons/LogoutIcon';
+import SettingsIcon from '../icons/SettingsIcon';
+import SupportIcon from '../icons/SupportIcon';
+import MenuIcon from '../icons/MenuIcon';
+import XCloseIcon from '../icons/XCloseIcon';
 
 interface NavbarProps {
   isLoggedIn: boolean;
@@ -26,7 +26,7 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
   
   const handleDashboardClick = (e: React.MouseEvent) => {
     e.preventDefault();
-    onNavigate('dashboard');
+    onNavigate('/dashboard');
   };
 
   // Close dropdown when clicking outside
@@ -71,11 +71,11 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
 
   const navLinks = (
     <>
-      {currentPage !== 'dashboard' && (
-        <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('dashboard'); }} className="block py-2 px-3 text-zinc-700 dark:text-zinc-200 rounded-md text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-700">Dashboard</a>
+      {currentPage !== '/dashboard' && (
+        <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('/dashboard'); }} className="block py-2 px-3 text-zinc-700 dark:text-zinc-200 rounded-md text-base font-medium hover:bg-zinc-100 dark:hover:bg-zinc-700">Dashboard</a>
       )}
-      <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('how-it-works'); }} className={`block py-2 px-3 rounded-md text-base font-medium ${currentPage === 'how-it-works' ? 'bg-purple-50 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300' : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700'}`}>How It Works</a>
-      <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('about-us'); }} className={`block py-2 px-3 rounded-md text-base font-medium ${currentPage === 'about-us' ? 'bg-purple-50 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300' : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700'}`}>About Us</a>
+      <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('/how-it-works'); }} className={`block py-2 px-3 rounded-md text-base font-medium ${currentPage === '/how-it-works' ? 'bg-purple-50 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300' : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700'}`}>How It Works</a>
+      <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('/about-us'); }} className={`block py-2 px-3 rounded-md text-base font-medium ${currentPage === '/about-us' ? 'bg-purple-50 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300' : 'text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-700'}`}>About Us</a>
     </>
   )
 
@@ -84,7 +84,7 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
       <nav className="container mx-auto px-4 sm:px-6 flex justify-between items-center h-20">
         {/* Logo on the left */}
         <div className="flex items-center">
-          <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('landing'); }} className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
+          <a href="#" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
             Resume<span className="bg-gradient-to-r from-purple-600 to-pink-500 bg-clip-text text-transparent">Flow</span>
           </a>
         </div>
@@ -93,26 +93,26 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
         <div className="flex items-center">
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6">
-                {currentPage !== 'dashboard' && (
+                {currentPage !== '/dashboard' && (
                     <button onClick={handleDashboardClick} className="text-zinc-600 dark:text-zinc-300 font-medium hover:text-zinc-900 dark:hover:text-white transition-colors duration-300">Dashboard</button>
                 )}
                 
                 <button 
-                    onClick={() => onNavigate('how-it-works')} 
-                    className={`font-medium transition-colors duration-300 ${currentPage === 'how-it-works' ? 'text-purple-600 dark:text-purple-400' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}>How It Works</button>
+                    onClick={() => onNavigate('/how-it-works')} 
+                    className={`font-medium transition-colors duration-300 ${currentPage === '/how-it-works' ? 'text-purple-600 dark:text-purple-400' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}>How It Works</button>
                 
                 <button 
-                    onClick={() => onNavigate('about-us')} 
-                    className={`font-medium transition-colors duration-300 ${currentPage === 'about-us' ? 'text-purple-600 dark:text-purple-400' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}>About Us</button>
+                    onClick={() => onNavigate('/about-us')} 
+                    className={`font-medium transition-colors duration-300 ${currentPage === '/about-us' ? 'text-purple-600 dark:text-purple-400' : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'}`}>About Us</button>
                 
                 <ThemeToggle theme={theme} setTheme={setTheme} />
 
                 {!isLoggedIn ? (
                   <>
-                    <button onClick={() => onNavigate('auth')} className="text-zinc-600 dark:text-zinc-300 font-medium hover:text-zinc-900 dark:hover:text-white transition-colors duration-300">
+                    <button onClick={() => onNavigate('/auth')} className="text-zinc-600 dark:text-zinc-300 font-medium hover:text-zinc-900 dark:hover:text-white transition-colors duration-300">
                       Log In / Sign Up
                     </button>
-                    <button onClick={() => onNavigate('upload')} className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-2 px-5 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
+                    <button onClick={() => onNavigate('/ResumeAnalyze')} className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-2 px-5 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md hover:shadow-lg">
                       Analyze Resume
                     </button>
                   </>
@@ -143,15 +143,15 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
                             <p className="text-sm text-zinc-600 dark:text-zinc-400" role="none">Signed in as</p>
                             <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate" role="none">Alex</p>
                           </div>
-                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('dashboard'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/dashboard'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                             <UserIcon className="h-4 w-4" />
                             Dashboard
                           </a>
-                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('profile'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/profile'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                             <SettingsIcon className="h-4 w-4" />
                             Settings
                           </a>
-                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('help-center'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                          <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/help-center'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                             <SupportIcon className="h-4 w-4" />
                             Support
                           </a>
@@ -177,7 +177,7 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
             <div className="flex items-center md:hidden space-x-2">
                 <ThemeToggle theme={theme} setTheme={setTheme} />
                 {!isLoggedIn && 
-                    <button onClick={() => onNavigate('upload')} className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-2 px-4 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md text-sm">
+                    <button onClick={() => onNavigate('/ResumeAnalyze')} className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-2 px-4 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md text-sm">
                       Analyze
                     </button>
                 }
@@ -198,15 +198,15 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
                                   <p className="text-sm text-zinc-600 dark:text-zinc-400" role="none">Signed in as</p>
                                   <p className="text-sm font-medium text-zinc-900 dark:text-zinc-100 truncate" role="none">Alex</p>
                                 </div>
-                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('dashboard'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/dashboard'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                                   <UserIcon className="h-4 w-4" />
                                   Dashboard
                                 </a>
-                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('profile'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/profile'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                                   <SettingsIcon className="h-4 w-4" />
                                   Settings
                                 </a>
-                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('help-center'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
+                                <a href="#" onClick={(e) => { e.preventDefault(); handleDropdownNavigate('/help-center'); }} className="flex items-center gap-3 text-zinc-700 dark:text-zinc-200 block px-4 py-2 text-sm hover:bg-zinc-100 dark:hover:bg-zinc-700" role="menuitem">
                                   <SupportIcon className="h-4 w-4" />
                                   Support
                                 </a>
@@ -252,7 +252,7 @@ const Navbar: React.FC<NavbarProps> = ({ isLoggedIn, onNavigate, onLogout, curre
                     </div>
                     {!isLoggedIn && (
                       <div className="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-700">
-                        <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('auth'); }} className="block w-full text-center py-3 px-4 rounded-lg font-semibold bg-zinc-100 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-100">
+                        <a href="#" onClick={(e) => { e.preventDefault(); handleMobileNavigate('/auth'); }} className="block w-full text-center py-3 px-4 rounded-lg font-semibold bg-zinc-100 dark:bg-zinc-700 text-zinc-800 dark:text-zinc-100">
                             Log In / Sign Up
                         </a>
                       </div>

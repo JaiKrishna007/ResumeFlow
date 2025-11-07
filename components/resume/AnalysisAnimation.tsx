@@ -1,12 +1,12 @@
 
 import React from 'react';
-import DocumentTextIcon from './icons/DocumentTextIcon';
-import FileCodeIcon from './icons/FileCodeIcon';
-import LayoutIcon from './icons/LayoutIcon';
-import ShieldCheckIcon from './icons/ShieldCheckIcon';
-import TargetIcon from './icons/TargetIcon';
-import TrophyIcon from './icons/TrophyIcon';
-import CheckIcon from './icons/CheckIcon';
+import DocumentTextIcon from '../icons/DocumentTextIcon';
+import FileCodeIcon from '../icons/FileCodeIcon';
+import LayoutIcon from '../icons/LayoutIcon';
+import ShieldCheckIcon from '../icons/ShieldCheckIcon';
+import TargetIcon from '../icons/TargetIcon';
+import TrophyIcon from '../icons/TrophyIcon';
+import CheckIcon from '../icons/CheckIcon';
 
 interface AnalysisAnimationProps {
   progress: number;

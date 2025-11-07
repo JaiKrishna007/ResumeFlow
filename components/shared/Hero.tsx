@@ -1,6 +1,6 @@
 
 import React from 'react';
-import HeroIllustration from './icons/HeroIllustration';
+import HeroIllustration from '../icons/HeroIllustration';
 
 interface HeroProps {
     onNavigate: (page: string) => void;
@@ -21,7 +21,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, onViewSampleReport }) => {
                         </p>
                         <div className="mt-10 flex flex-col sm:flex-row justify-center lg:justify-start items-center gap-4">
                             <button 
-                                onClick={() => onNavigate('upload')}
+                                onClick={() => onNavigate('/ResumeAnalyze')}
                                 className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-8 rounded-full text-lg hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-xl w-full sm:w-auto">
                                 Analyze My Resume
                             </button>

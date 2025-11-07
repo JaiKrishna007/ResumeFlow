@@ -1,7 +1,7 @@
 
 import React, { useState } from 'react';
-import EyeIcon from './icons/EyeIcon';
-import EyeOffIcon from './icons/EyeOffIcon';
+import EyeIcon from '../components/icons/EyeIcon';
+import EyeOffIcon from '../components/icons/EyeOffIcon';
 
 interface ProfilePageProps {
   onNavigate: (page: string) => void;
@@ -31,7 +31,7 @@ const ProfilePage: React.FC<ProfilePageProps> = ({ onNavigate }) => {
       // In a real app, this would trigger an API call and then log the user out.
       console.log("Deleting account...");
       setIsDeleteModalOpen(false);
-      onNavigate('landing'); // Redirect to landing after deletion
+      onNavigate('/'); // Redirect to landing after deletion
   }
 
   const renderDeleteModal = () => (

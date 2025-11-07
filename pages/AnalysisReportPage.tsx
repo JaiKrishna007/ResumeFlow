@@ -2,18 +2,18 @@
 import React, { useState, useEffect } from 'react';
 import jsPDF from 'jspdf';
 import html2canvas from 'html2canvas';
-import ProgressRing from './ProgressRing';
-import DownloadIcon from './icons/DownloadIcon';
-import CheckIcon from './icons/CheckIcon';
-import XIcon from './icons/XIcon';
-import UploadIcon from './icons/UploadIcon';
-import SaveIcon from './icons/SaveIcon';
-import ArrowRightIcon from './icons/ArrowRightIcon';
-import ArrowDownIcon from './icons/ArrowDownIcon';
-import BeakerIcon from './icons/BeakerIcon';
-import SkillScoreBar from './SkillScoreBar';
-import ChevronDownIcon from './icons/ChevronDownIcon';
-import LightbulbIcon from './icons/LightbulbIcon';
+import ProgressRing from '../components/resume/ProgressRing';
+import DownloadIcon from '../components/icons/DownloadIcon';
+import CheckIcon from '../components/icons/CheckIcon';
+import XIcon from '../components/icons/XIcon';
+import UploadIcon from '../components/icons/UploadIcon';
+import SaveIcon from '../components/icons/SaveIcon';
+import ArrowRightIcon from '../components/icons/ArrowRightIcon';
+import ArrowDownIcon from '../components/icons/ArrowDownIcon';
+import BeakerIcon from '../components/icons/BeakerIcon';
+import SkillScoreBar from '../components/resume/SkillScoreBar';
+import ChevronDownIcon from '../components/icons/ChevronDownIcon';
+import LightbulbIcon from '../components/icons/LightbulbIcon';
 
 
 export interface AnalysisReport {
@@ -288,7 +288,7 @@ const AnalysisReportPage: React.FC<AnalysisReportPageProps> = ({ isLoggedIn, onN
               {error}
           </p>
           <button
-            onClick={() => onNavigate('upload')}
+            onClick={() => onNavigate('/ResumeAnalyze')}
             className="mt-8 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-6 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md">
             Try Again
           </button>
@@ -305,7 +305,7 @@ const AnalysisReportPage: React.FC<AnalysisReportPageProps> = ({ isLoggedIn, onN
               It looks like you haven't analyzed a resume yet, or there was an issue with the last analysis.
           </p>
           <button
-            onClick={() => onNavigate('upload')}
+            onClick={() => onNavigate('/ResumeAnalyze')}
             className="mt-8 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-6 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md">
             Upload a Resume
           </button>
@@ -338,7 +338,7 @@ const AnalysisReportPage: React.FC<AnalysisReportPageProps> = ({ isLoggedIn, onN
                       <span className="hidden sm:inline">Saved</span>
                   </div>
                ) : (
-                  <button onClick={() => onNavigate('auth')} className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold py-2 px-3 sm:px-4 rounded-lg border-2 border-purple-200 dark:border-purple-800 hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors text-sm sm:text-base">
+                  <button onClick={() => onNavigate('/auth')} className="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-semibold py-2 px-3 sm:px-4 rounded-lg border-2 border-purple-200 dark:border-purple-800 hover:bg-purple-50 dark:hover:bg-purple-900/40 transition-colors text-sm sm:text-base">
                     <SaveIcon className="h-5 w-5" />
                     <span className="hidden sm:inline">Save</span>
                   </button>
@@ -589,7 +589,7 @@ const AnalysisReportPage: React.FC<AnalysisReportPageProps> = ({ isLoggedIn, onN
                 <h3 className="text-lg sm:text-xl font-bold text-zinc-900 dark:text-zinc-100">Save Your Progress</h3>
                 <p className="mt-2 text-sm sm:text-base text-zinc-600 dark:text-zinc-400">Create an account to save this report and track your resume improvements over time.</p>
                 <button
-                    onClick={() => onNavigate('auth')}
+                    onClick={() => onNavigate('/auth')}
                     className="mt-4 bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-2 px-6 sm:py-3 sm:px-8 rounded-full hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md">
                     Sign Up to Save
                 </button>

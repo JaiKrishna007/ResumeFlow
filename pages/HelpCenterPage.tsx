@@ -1,8 +1,8 @@
 
 import React, { useState, useMemo } from 'react';
-import ChevronDownIcon from './icons/ChevronDownIcon';
-import MagnifyingGlassIcon from './icons/MagnifyingGlassIcon';
-import EnvelopeIcon from './icons/EnvelopeIcon';
+import ChevronDownIcon from '../components/icons/ChevronDownIcon';
+import MagnifyingGlassIcon from '../components/icons/MagnifyingGlassIcon';
+import EnvelopeIcon from '../components/icons/EnvelopeIcon';
 
 interface HelpCenterPageProps {
   onNavigate: (page: string) => void;
@@ -175,7 +175,7 @@ const HelpCenterPage: React.FC<HelpCenterPageProps> = ({ onNavigate }) => {
           <h2 className="text-2xl sm:text-3xl font-bold text-zinc-900 dark:text-zinc-100">Ready to Improve Your Resume?</h2>
           <div className="mt-6">
             <button 
-              onClick={() => onNavigate('upload')}
+              onClick={() => onNavigate('/ResumeAnalyze')}
               className="bg-gradient-to-r from-purple-600 to-pink-500 text-white font-semibold py-3 px-8 rounded-full text-lg hover:opacity-90 transition-all duration-300 transform hover:scale-105 shadow-md">
               Analyze Your Resume Now
             </button>

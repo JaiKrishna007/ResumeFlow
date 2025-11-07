@@ -1,12 +1,11 @@
 
-import React from 'react';
-import FileCodeIcon from './icons/FileCodeIcon';
-import LayoutIcon from './icons/LayoutIcon';
-import ShieldCheckIcon from './icons/ShieldCheckIcon';
-import TargetIcon from './icons/TargetIcon';
-import TrophyIcon from './icons/TrophyIcon';
-import CheckIcon from './icons/CheckIcon';
-import { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import FileCodeIcon from '../icons/FileCodeIcon';
+import LayoutIcon from '../icons/LayoutIcon';
+import ShieldCheckIcon from '../icons/ShieldCheckIcon';
+import TargetIcon from '../icons/TargetIcon';
+import TrophyIcon from '../icons/TrophyIcon';
+import CheckIcon from '../icons/CheckIcon';
 
 // --- Analysis Steps Configuration ---
 const steps = [

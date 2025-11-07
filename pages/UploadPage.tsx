@@ -1,7 +1,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
-import UploadIcon from './icons/UploadIcon';
-import InteractiveAnalysisAnimation from './InteractiveAnalysisAnimation';
+import UploadIcon from '../components/icons/UploadIcon';
+import InteractiveAnalysisAnimation from '../components/resume/InteractiveAnalysisAnimation';
 
 interface UploadPageProps {
     onNavigate: (page: string) => void;
